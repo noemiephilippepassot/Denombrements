@@ -10,8 +10,8 @@ namespace Denombrements
     {
         static void Main(string[] args) // point d'entrée du programme
         {
-            int c = 1;
-            while (c != 0) // boucle principale
+            int choix = 1;
+            while (choix != 0) // boucle principale
             {
                 // affichage du menu
                 Console.WriteLine("Permutation ...................... 1");
@@ -19,68 +19,69 @@ namespace Denombrements
                 Console.WriteLine("Combinaison ...................... 3");
                 Console.WriteLine("Quitter .......................... 0");
                 Console.Write("Choix :                            ");
-                c = int.Parse(Console.ReadLine()); // saisir le choix
+                choix = int.Parse(Console.ReadLine()); // saisir le choix
 
-                if (c == 0)
+
+                if (choix == 1 || choix == 2 || choix == 3)
+                {
+                    Console.Write("nombre total d'éléments à gérer = ");
+                    int nbElements = int.Parse(Console.ReadLine());
+                    try
+                    {
+                        if (choix == 1)
+                        {
+                            long r = 1;
+                            for (int k = 1; k <= nbElements; k++)
+                                r *= k;
+                            Console.WriteLine(nbElements + "! = " + r);
+                        }
+                        else
+                        {
+                            Console.Write("nombre d'éléments dans le sous ensemble = ");
+                            int nbSousEnsemble = int.Parse(Console.ReadLine());
+                            if (choix == 2)
+                            {
+                                long r = 1;
+                                for (int k = (nbElements - nbSousEnsemble + 1); k <= nbElements; k++)
+                                    r *= k;
+                                //Console.WriteLine("résultat = " + (r1 / r2));
+                                Console.WriteLine("A(" + nbElements + "/" + nbSousEnsemble + ") = " + r);
+                            }
+                            else
+                            {
+                                if (choix == 3)
+                                {
+                                    long r1 = 1;
+                                    for (int k = (nbElements - nbSousEnsemble + 1); k <= nbElements; k++)
+                                        r1 *= k;
+                                    // calcul de r2
+                                    long r2 = 1;
+                                    for (int k = 1; k <= nbSousEnsemble; k++)
+                                        r2 *= k;
+                                    // calcul de r3
+                                    //Console.WriteLine("résultat = " + (r1 / r2));
+                                    Console.WriteLine("C(" + nbElements + "/" + nbSousEnsemble + ") = " + (r1 / r2));
+                                }
+                            }
+                        }
+                    }
+                    catch
+                    {
+                        Console.WriteLine("Erreur");
+                    }
+
+                }
+                if (choix == 0)
                 {
                     Environment.Exit(0);
                 }
                 else
                 {
-                    if (c == 1)
-                    {
-                        Console.Write("nombre total d'éléments à gérer = "); // le nombre d'éléments à gérer
-                        int n = int.Parse(Console.ReadLine()); // saisir le nombre
-                                                               // calcul de r
-                        long r = 1;
-                        for (int k = 1; k <= n; k++)
-                            r *= k;
-                        Console.WriteLine(n + "! = " + r);
-                    }
-                    else
-                    {
-                        if (c == 2)
-                        {
-                            Console.Write("nombre total d'éléments à gérer = "); // le nombre d'éléments à gérer
-                            int t = int.Parse(Console.ReadLine()); // saisir le nombre
-                            Console.Write("nombre d'éléments dans le sous ensemble = "); // le sous ensemble
-                            int n = int.Parse(Console.ReadLine()); // saisir le nombre
-                                                                   // calcul de r
-                            long r = 1;
-                            for (int k = (t - n + 1); k <= t; k++)
-                                r *= k;
-                            //Console.WriteLine("résultat = " + (r1 / r2));
-                            Console.WriteLine("A(" + t + "/" + n + ") = " + r);
-                        }
-                        else
-                        {
-                            if (c == 3)
-                            {
-                                Console.Write("nombre total d'éléments à gérer = "); // le nombre d'éléments à gérer
-                                int t = int.Parse(Console.ReadLine()); // saisir le nombre
-                                Console.Write("nombre d'éléments dans le sous ensemble = "); // le sous ensemble
-                                int n = int.Parse(Console.ReadLine()); // saisir le nombre
-                                                                       // calcul de r1
-                                long r1 = 1;
-                                for (int k = (t - n + 1); k <= t; k++)
-                                    r1 *= k;
-                                // calcul de r2
-                                long r2 = 1;
-                                for (int k = 1; k <= n; k++)
-                                    r2 *= k;
-                                // calcul de r3
-                                //Console.WriteLine("résultat = " + (r1 / r2));
-                                Console.WriteLine("C(" + t + "/" + n + ") = " + (r1 / r2));
-                            }
-                            else
-                            {
-                                Console.WriteLine("Choix invalide, veuillez saisir un nombre valide.");
-                            }
-                        }
-                    }
+                    Console.Write("Choix invalide, veuillez saisir un nombre valide.");
                 }
+                
+                Console.ReadLine();
             }
-            Console.ReadLine();
         }
     }
 }
